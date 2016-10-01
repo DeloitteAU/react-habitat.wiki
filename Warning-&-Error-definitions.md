@@ -17,6 +17,7 @@ Registration's are created by either the `Container.register` or `Container.regi
 This error is thrown when calling `setContainer` on a bootstrapper class that already has a container. If you want to replace the container you must call 'dispose' on the bootstrapper class first.
 
 * Check that you are not calling 'setContainer' multiple times.
+* Call dispose() first
 
 ## RHW03
 
@@ -45,7 +46,7 @@ You can try:
 
 `ERROR: RHW05 React Habitat elements must be empty.`
 
-This error is raised when the `data-component` attribute is on an element that has children. All React Habitat elements must be empty and any child components should be added inside the React component itself.
+This error is raised when the `data-component` attribute is on an element that has children. All React Habitat elements must be empty and any child components instead should be added inside the React component itself.
 
 * Check that the element does not have any children elements and or text.
 
@@ -54,9 +55,9 @@ This error is raised when the `data-component` attribute is on an element that h
 
 `WARNING: RHW06 Arbitrary properties are disabled. The container may not dispose correctly.`
 
-React Habitat keeps reference's to the application instance by setting an arbitrary property on the element itself. This warning is raised when the browser and or application has 'Expando' turned off and habitat cannot make this reference connection.
+React Habitat keeps reference's to the original nodes by setting an arbitrary property on the habitat element itself. This warning is raised when the browser and or application has 'Expando' turned off and habitat cannot make this reference connection.
 
-In most cases this is completely harmless, however if dispose is ever called React Habitat may not be able to place back the original DOM nodes. If you never plan to dispose, you can ignore this warning.
+In most cases this is completely harmless, however if dispose is ever called React Habitat may not be able to place back the original DOM nodes as they may have been garbage collected. However, if you never plan to call dispose, you can ignore this warning.
 
 Please see https://msdn.microsoft.com/en-us/library/ms533747(v=vs.85).aspx
 
@@ -69,4 +70,4 @@ Please see https://msdn.microsoft.com/en-us/library/ms533747(v=vs.85).aspx
 This warning is raised when React Habitat cannot render a React component as the target element is null or undefined. If you see this error it is most likely an internal error and you are encouraged to open a new issue.
 
 * Check the target element exists
-* Likely a bug in React Habitat, open a new issue.
+* Likely a bug in React Habitat; Open a new issue.
