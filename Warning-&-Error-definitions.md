@@ -44,9 +44,9 @@ You can try:
 
 ## RHW05
 
-`ERROR: RHW05 React Habitat elements must be empty.`
+`WARNING: RHW05 React Habitat element not empty.`
 
-This error is raised when the `data-component` attribute is on an element that has children. All React Habitat elements must be empty and any child components instead should be added inside the React component itself.
+This warning is raised when the `data-component` attribute is on an element that has children. All React Habitat elements must be *empty* and any child components instead should be added inside the React component itself.
 
 * Check that the element does not have any children elements and or text.
 
