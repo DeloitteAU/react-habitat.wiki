@@ -1,5 +1,3 @@
-# WARNINGS
-
 ## RHW01
 
 `WARNING: RHW01 Cannot resolve component ... for element.`
@@ -10,4 +8,65 @@ Registration's are created by either the `Container.register` or `Container.regi
 
 * Check that the value of `data-component` is not empty for this element.
 * Check that the value of `data-component` has a matching registration in your container class.
+* Check that the registration name doesn't contain special characters and or spaces.
 
+## RHW02
+
+`ERROR: RHW02 A container is already set. Please call dispose() before assigning a new one.`
+
+This error is thrown when calling `setContainer` on a bootstrapper class that already has a container. If you want to replace the container you must call 'dispose' on the bootstrapper class first.
+
+* Check that you are not calling 'setContainer' multiple times.
+
+## RHW03
+
+`WARNING: RHW03 ... is being deprecated. Please use ... instead.`
+
+This warning is raised when you are using a method that is being phased out and will be completely removed at the next major release. You are advised to check the change log and update to the new methods as soon as possible.
+
+* Check the change logs in the Readme.md for update instructions.
+
+## RHW04
+
+`WARNING: RHW04 Cannot open a habitat for element.`
+
+This warning is raised when either:
+
+* The 'data-component' is added to the <body> tag.
+* React Habitat cannot interoperate the element with the 'data-component' attribute.
+
+You can try:
+
+* Check the `data-component` attribute is not on the <body> tag
+* Check the element is a valid HTML5 tag.
+
+
+## RHW05
+
+`ERROR: RHW05 React Habitat elements must be empty.`
+
+This error is raised when the `data-component` attribute is on an element that has children. All React Habitat elements must be empty and any child components should be added inside the React component itself.
+
+* Check that the element does not have any children elements and or text.
+
+
+## RHW06
+
+`WARNING: RHW06 Arbitrary properties are disabled. The container may not dispose correctly.`
+
+React Habitat keeps reference's to the application instance by setting an arbitrary property on the element itself. This warning is raised when the browser and or application has 'Expando' turned off and habitat cannot make this reference connection.
+
+In most cases this is completely harmless, however if dispose is ever called React Habitat may not be able to place back the original DOM nodes. If you never plan to dispose, you can ignore this warning.
+
+Please see https://msdn.microsoft.com/en-us/library/ms533747(v=vs.85).aspx
+
+* Re-enable Expando
+
+## RHW07
+
+`WARNING: RHW07 Target element is null or undefined.`
+
+This warning is raised when React Habitat cannot render a React component as the target element is null or undefined. If you see this error it is most likely an internal error and you are encouraged to open a new issue.
+
+* Check the target element exists
+* Likely a bug in React Habitat, open a new issue.
