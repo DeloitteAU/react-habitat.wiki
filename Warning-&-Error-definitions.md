@@ -33,7 +33,7 @@ This warning is raised when you are using a method that is being phased out and 
 
 This warning is raised when either:
 
-* The 'data-component' is added to the <body> tag.
+* The 'data-component' is added to the body tag.
 * React Habitat cannot interoperate the element with the 'data-component' attribute.
 
 You can try:
