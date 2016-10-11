@@ -38,7 +38,7 @@ This warning is raised when either:
 
 You can try:
 
-* Check the `data-component` attribute is not on the <body> tag
+* Check the `data-component` attribute is not on the body tag
 * Check the element is a valid HTML5 tag.
 
 
