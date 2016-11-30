@@ -81,7 +81,7 @@ This warning is raised when a React Habitat component contains one or more neste
 For example, the following is an anti pattern and discouraged:
 
     <div data-component="SomeComponent">
-        <div data-component="AnotherComponent"></div>
+        <div data-component="ChildComponent"></div>
     </div>
 
 You should always place child components inside React itself.
