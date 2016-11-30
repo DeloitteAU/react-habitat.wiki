@@ -84,6 +84,5 @@ For example, the following is an anti pattern and discouraged:
         <div data-component="ChildComponent"></div>
     </div>
 
-You should always place child components inside React itself.
-
 * Remove the offending child component(s) from your html
+* Move the child component into React itself
