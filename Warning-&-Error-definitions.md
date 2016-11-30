@@ -78,7 +78,7 @@ This warning is raised when React Habitat cannot render a React component as the
 
 This warning is raised when a React Habitat component contains one or more nested React Habitat component children.
 
-For example, this is strongly discouraged and an anti pattern:
+For example, the following is an anti pattern and discouraged:
 
     <div data-component="SomeComponent">
         <div data-component="AnotherComponent"></div>
