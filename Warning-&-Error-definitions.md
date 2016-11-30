@@ -71,3 +71,19 @@ This warning is raised when React Habitat cannot render a React component as the
 
 * Check the target element exists
 * Likely a bug in React Habitat; Open a new issue.
+
+## RH08
+
+`WARNING: RH08 Component should not contain any nested components.`
+
+This warning is raised when a React Habitat component contains one or more nested React Habitat children.
+
+For example, this is strongly discouraged and an anti pattern:
+
+    <div data-component="SomeComponent">
+        <div data-component="AnotherComponent"></div>
+    </div>
+
+You should always place child components inside React itself.
+
+* Remove the offending child component(s) from your html
