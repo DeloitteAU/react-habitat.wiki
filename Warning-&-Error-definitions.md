@@ -75,9 +75,9 @@ This warning is raised when React Habitat cannot render a React component as the
 * Check the target element exists
 * Likely a bug in React Habitat; Open a new issue.
 
-## RH08
+## RHW08
 
-`WARNING: RH08 Component should not contain any nested components.`
+`WARNING: RHW08 Component should not contain any nested components.`
 
 This warning is raised when a React Habitat component contains one or more nested React Habitat component children.
 
