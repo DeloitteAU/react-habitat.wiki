@@ -89,3 +89,12 @@ For example, the following is an anti pattern and discouraged:
 
 * Remove the offending child component(s) from your html
 * Move the child component into React itself
+
+## RHE09
+
+`ERROR: RHE09 MutationObserver not available.`
+
+This warning is raised when a React Habitat watcher has been attempted to start on a browser that does not support the underlying [MutationObserver](https://www.w3.org/TR/dom/#mutation-observers) feature.
+
+* Include a [MutationObserver Polyfill](https://github.com/megawac/MutationObserver.js/tree/master) in your project; or
+* Call `update()` manually after a dom change
