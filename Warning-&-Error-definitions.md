@@ -135,7 +135,7 @@ This warning is raised when a React Habitat registration has a key that has alre
 
 `ERROR: RHE13 Unexpected key type. Expected a string.`
 
-This warning is raised when a React Habitat registration is defined with a undefined or illegal key type. Key's must be a string.
+This error is raised when a React Habitat registration is defined with a undefined or illegal key type. Key's must be a string.
 
 Bad
 
