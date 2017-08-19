@@ -98,3 +98,52 @@ This warning is raised when a React Habitat watcher has been attempted to start 
 
 * Include a [MutationObserver Polyfill](https://github.com/megawac/MutationObserver.js/tree/master) in your project; or
 * Call `update()` manually after a dom change
+
+## RHE10
+
+`ERROR: RHE10 Incompatible factory.`
+
+This error is raised when a React Habitat factory is either undefined, not a class or missing the required methods `inject` and `dispose`.
+
+* Is your factory using static methods? If not, you might need to use `new`
+* Check `inject` is a method on your factory
+* Check `dispose` is a method on your factory
+
+## RHE11
+
+`ERROR: RHE11 Missing key for registration.`
+
+This error is raised when a React Habitat registration is missing a key.
+
+* Set a key using the `as()` method.
+
+For example
+
+```javascript
+containerBuilder.register(myComponent).as('MyKey');
+```
+
+## RHW12
+
+`ERROR: RHW12 Duplicate key.`
+
+This warning is raised when a React Habitat registration has a key that has already been defined by a previous registration. In this situation, that later registration will take precedence.
+
+* Keys must be unique.
+
+## RHE13
+
+`ERROR: RHE13 Unexpected key type. Expected a string.`
+
+This warning is raised when a React Habitat registration is defined with a undefined or illegal key type. Key's must be a string.
+
+Bad
+
+* `as()`
+* `as({})`
+* `as(MyClass)`
+* `as(33)`
+
+Good
+
+* `as('MyComponent')`
